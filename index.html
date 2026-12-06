@@ -1,225 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Festive Christmas Quiz</title>
+    <title>Simple Christmas Quiz</title>
     <style>
-        body {
-            background-color: #163a24; /* Deep Christmas green */
-            color: #333;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px 20px 80px 20px;
-        }
-        h1 {
-            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-            color: #fff;
-            text-align: center;
-            padding: 0.5em;
-            font: weight 6px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
-        }
-        .card {
-            background-color: #fff;
-            border-top: 6px solid #c92a2a; /* Festive red accent */
-            border-radius: 50px;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
-            padding: 25px;
-            margin: 20px auto;
-            max-width: 500px;
-        }
-        .progress {
-            font-size: 18px;
-            color: #777;
-            margin-bottom: 10px;
-        }
-        h2 {
-            font-size: 20px;
-            margin-top: 0;
-            color: #222;
-        }
-        .option-btn {
-            display: block;
-            width: 100%;
-            text-align: left;
-            background-color: #f8f9fa;
-            border: 3px solid #ddd;
-            border-radius: 6px;
-            padding: 12px 15px;
-            margin: 10px 0;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.2s, border-color 0.2s;
-        }
-        .option-btn:hover:not(:disabled) {
-            background-color: #fff5f5;
-            border-color: #c92a2a;
-        }
-        .option-btn.correct {
-            background-color: #d3f9d8;
-            border-color: #2b8a3e;
-            color: #1b5e20;
-            font-weight: bold;
-        }
-        .option-btn.wrong {
-            background-color: #ffe3e3;
-            border-color: #c92a2a;
-            color: #a61e1e;
-        }
-        .action-btn {
-            background-color: #c92a2a;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            padding: 12px 20px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 15px;
-            width: 100%;
-        }
-        .action-btn:hover {
-            background-color: #a61e1e;
-        }
-        .hidden {
-            display: none;
-        }
-        footer {
-            background-color: #c92a2a;
-            color: white;
-            padding: 12px;
-            margin: 0;
-            position: fixed;
-            text-align: center;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            font-size: 14px;
-            font-weight: bold;
-            font-family: 'Courier New', Courier, monospace;
-        }
-        footer p {
-            color: white;
-            margin: 0;
-        }
+    body {
+      font-family: sans-serif;
+      background: #f0f0f0;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    h1, footer {
+      text-align: center;
+      color: #d62828;
+    }
+
+    .card {
+      background: #fff;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+
+    label {
+      display: block;
+      padding: 8px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    input {
+      display: none;
+    }
+
+    label:has(.correct:checked) {
+      background: #d3f9d8;
+    }
+
+    label:has(.wrong:checked) {
+      background: #ffe3e3;
+    }
     </style>
 </head>
 <body>
-    <h1>🎄 Ultimate Christmas Quiz 🎄</h1>
 
-    <div class="card" id="quiz-card">
-        <div class="progress" id="progress-text">Question 1 of 4</div>
-        <h2 id="question-text">Question goes here</h2>
-        <div id="options-container"></div>
-        <button class="action-btn hidden" id="next-btn" onclick="nextQuestion()">Next Question</button>
-    </div>
+    <h1>🎄 Christmas Quiz 🎄</h1>
 
-    <div class="card hidden" id="result-card">
-        <h2>🎅 Quiz Complete!</h2>
-        <p id="score-text" style="font-size: 18px; color: #333;"></p>
-        <button class="action-btn" onclick="restartQuiz()">Play Again</button>
+    <div class="card">
+        <p><strong>1. Which reindeer has a glowing red nose?</strong></p>
+        
+        <input type="radio" id="q1a" name="q1" class="wrong">
+        <label for="q1a">Dasher</label>
+
+        <input type="radio" id="q1b" name="q1" class="correct">
+        <label for="q1b">Rudolph</label>
+
+        <input type="radio" id="q1c" name="q1" class="wrong">
+        <label for="q1c">Comet</label>
+
+        <br>
+
+        <p><strong>2. What color is Santa's suit?</strong></p>
+        
+        <input type="radio" id="q2a" name="q2" class="correct">
+        <label for="q2a">Red</label>
+
+        <input type="radio" id="q2b" name="q2" class="wrong">
+        <label for="q2b">Blue</label>
+
+        <input type="radio" id="q2c" name="q2" class="wrong">
+        <label for="q2c">Green</label>
+
+        <p><strong>3. Which plant is hung in doorways to kiss under?</strong></p>
+        
+        <input type="radio" id="q3a" name="q3" class="correct">
+        <label for="q3a">Mistletoe</label>
+
+        <input type="radio" id="q3b" name="q3" class="wrong">
+        <label for="q3b"> Poinsettia</label>
+
+        <input type="radio" id="q3c" name="q3" class="wrong">
+        <label for="q3c">Grass</label>
+
+
     </div>
 
     <footer>
-        <p>&copy; 2026 Holiday Trivia &bull; Made with HTML, CSS &amp; JS</p>
+        <p>&copy; 2026 Christmas Quiz</p>
     </footer>
 
-    <script>
-        const quizData = [
-            {
-                question: "Which reindeer has a glowing red nose?",
-                options: ["Dasher", "Rudolph", "Blitzen", "Comet"],
-                answer: 1
-            },
-            {
-                question: "In the song 'The Twelve Days of Christmas', what is given on the fifth day?",
-                options: ["Five golden rings", "Four calling birds", "Three French hens", "Two turtle doves"],
-                answer: 0
-            },
-            {
-                question: "What traditional Christmas decoration is actually a parasitic plant?",
-                options: ["Holly", "Poinsettia", "Mistletoe", "Ivy"],
-                answer: 2
-            },
-            {
-                question: "Which country started the tradition of putting up a Christmas tree?",
-                options: ["United States", "England", "Norway", "Germany"],
-                answer: 3
-            }
-        ];
-
-        let currentQuestion = 0;
-        let score = 0;
-
-        const questionText = document.getElementById("question-text");
-        const optionsContainer = document.getElementById("options-container");
-        const progressText = document.getElementById("progress-text");
-        const nextBtn = document.getElementById("next-btn");
-        const quizCard = document.getElementById("quiz-card");
-        const resultCard = document.getElementById("result-card");
-        const scoreText = document.getElementById("score-text");
-
-        function loadQuestion() {
-            nextBtn.classList.add("hidden");
-            optionsContainer.innerHTML = "";
-            const current = quizData[currentQuestion];
-            progressText.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
-            questionText.textContent = current.question;
-
-            current.options.forEach((option, index) => {
-                const button = document.createElement("button");
-                button.textContent = option;
-                button.classList.add("option-btn");
-                button.onclick = () => selectAnswer(index, button);
-                optionsContainer.appendChild(button);
-            });
-        }
-
-        function selectAnswer(selectedIndex, selectedButton) {
-            const correctIndex = quizData[currentQuestion].answer;
-            const allButtons = optionsContainer.querySelectorAll(".option-btn");
-
-            allButtons.forEach((btn, index) => {
-                btn.disabled = true;
-                if (index === correctIndex) {
-                    btn.classList.add("correct");
-                }
-            });
-
-            if (selectedIndex === correctIndex) {
-                score++;
-            } else {
-                selectedButton.classList.add("wrong");
-            }
-
-            nextBtn.classList.remove("hidden");
-        }
-
-        function nextQuestion() {
-            currentQuestion++;
-            if (currentQuestion < quizData.length) {
-                loadQuestion();
-            } else {
-                showResults();
-            }
-        }
-
-        function showResults() {
-            quizCard.classList.add("hidden");
-            resultCard.classList.remove("hidden");
-            scoreText.textContent = `You scored ${score} out of ${quizData.length}!`;
-        }
-
-        function restartQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            resultCard.classList.add("hidden");
-            quizCard.classList.remove("hidden");
-            loadQuestion();
-        }
-
-        loadQuestion();
-    </script>
 </body>
 </html>
